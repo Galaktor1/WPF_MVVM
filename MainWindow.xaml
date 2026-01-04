@@ -8,21 +8,53 @@
         Title="MainWindow" Height="450" Width="800">
     <Window.Resources>
         <Style TargetType="TextBlock">
-            <Setter Property="Height" Value="50"/>
-            <Setter Property="Width" Value="200"/>
-            <Setter Property="Foreground" Value="Red"/>
-            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="Width" Value="300"/>
+            <Setter Property="Foreground" Value="Green"/>
+            <Setter Property="FontSize" Value="50"/>
             <Setter Property="Margin" Value="0,5"/>
-            <Setter Property="Background" Value="LightBlue"/>
-          </Style>
+
+        </Style>
     </Window.Resources>
+    <Grid>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
+    </Grid.ColumnDefinitions>
 
-    <StackPanel Orientation="Vertical">
-        <TextBlock Text="{Binding Summ}"/>
-        <TextBlock Text="{Binding Volume}"/>
-        <TextBlock Text="{Binding Price}"/>
-        <TextBlock Text="{Binding DataTimeTrade, StringFormat={}{0:d}}"/>
-        <TextBlock Text="{Binding Side}"/>
-    </StackPanel>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
 
-</Window>
+    </Grid.RowDefinitions>
+
+    <TextBlock Text="Сумма"/>
+    <TextBlock Text="Объём"
+               Grid.Row="1"/>
+    <TextBlock Text="Цена"
+               Grid.Row="2"/>
+    <TextBlock Text="Время"
+       Grid.Row="3"/>
+    <TextBlock Text="Направление"
+       Grid.Row="4"/>
+
+    <TextBlock Text="{Binding Summ}"
+                      Grid.Column="1"/>
+    <TextBlock Text="{Binding Volume}"
+         Grid.Column="1" Grid.Row="1"/>
+
+    <TextBlock Text="{Binding Price}"
+          Grid.Column="1" Grid.Row="2"/>
+        <TextBlock Text="{Binding DateTimeTrade, StringFormat={}{0:HH:mm:ss}}"
+                           Grid.Column="1" Grid.Row="3"/>
+    <TextBlock Text="{Binding Side}"
+                              Grid.Column="1" Grid.Row="4"/>
+    </Grid>
+
+    </Window>

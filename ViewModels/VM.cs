@@ -9,10 +9,10 @@ namespace WPF_MVVM.ViewModels
         public VM()
         {
             _server = new Server();
-            _server.EventTradeDelegate += _server_EventTradeDelegate;
+            _server.EventTradeDelegate += Server_EventTradeDelegate;
         }
 
-        private void _server_EventTradeDelegate(Trade trade)
+        private void serverEventTradeDelegate(Trade trade)
         {
             throw new NotImplementedException();
         }
@@ -59,6 +59,7 @@ namespace WPF_MVVM.ViewModels
             set
             {
                 _summ = value;
+                OnPropertyChanged(nameof(Summ));
             }
         }
         decimal _summ;
@@ -83,7 +84,7 @@ namespace WPF_MVVM.ViewModels
             Side = trade.Side;
 
             Summ += Volume;
-            OnPropertyChanged(nameof(Summ));
+          
         }
     }
 }

@@ -34,6 +34,7 @@ namespace WPF_MVVM.Models
             trade.Volume = _random.Next(-10, 10);
             trade.Price = _random.Next(50000, 60000);
             trade.DateTime = DateTime.Now ;
+           
 
             EventTradeDelegate?.Invoke(trade);
         }
